@@ -38,6 +38,7 @@ import nogif6 from "./assets/GifData/No/breakRej6.gif";
 import nogif7 from "./assets/GifData/No/RejectNo.gif";
 import nogif8 from "./assets/GifData/No/breakRej7.gif";
 
+import baseSong from "./assets/AudioTracks/base_song.mp3"
 //! yes - Music Importing
 import yesmusic2 from "./assets/AudioTracks/Love_LoveMeLikeYouDo.mp3";
 import yesmusic1 from "./assets/AudioTracks/Love_EDPerfect.mp3";
@@ -63,6 +64,8 @@ export default function Page() {
   const [isMuted, setIsMuted] = useState(false);
   const [popupShown, setPopupShown] = useState(false);
   const [yespopupShown, setYesPopupShown] = useState(false);
+  const [showModal, setShowModal] = useState(true);
+
 
   const gifRef = useRef(null); // Ref to ensure gif plays infinitely
   const yesButtonSize = noCount * 16 + 16;
@@ -298,6 +301,9 @@ export default function Page() {
       setYesPressed(true);
     }
   }, [yesPressed, noCount, yespopupShown]);
+  useEffect(()=>{
+    playMusic(baseSong, [baseSong])
+  }, [showModal])
 
   useEffect(() => {
     if (noCount == 25) {
@@ -325,6 +331,26 @@ export default function Page() {
       </div>
 
       {noCount > 16 && noCount < 25 && yesPressed == false && <MouseStealing />}
+      {showModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
+            <div className="bg-white rounded-2xl shadow-xl p-6 w-[90%] max-w-md text-center animate-scaleIn">
+              <h2 className="text-3xl font-bold mb-4 text-rose-500">
+                Ready for something cute? 💘
+              </h2>
+
+              <p className="text-gray-600 mb-6">
+                Click play to begin
+              </p>
+
+              <button
+                onClick={() => setShowModal(false)}
+                className="bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 px-8 rounded-full text-lg transition-transform hover:scale-105"
+              >
+                ▶ Play
+              </button>
+            </div>
+          </div>
+        )}
 
       <div className="overflow-hidden flex flex-col items-center justify-center pt-4 h-screen -mt-16 selection:bg-rose-600 selection:text-white text-zinc-900">
         {yesPressed  ? (
